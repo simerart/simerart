@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Display personal info and skills</title>
+
+  <style>
+    /* 進入小區塊之前，我們最好先把整體頁面調整一下 */
+html,
+body {
+  font-family: "Lato" "Noto Sans TC", sans-serif;
+  /* outline: 3px solid tomato */
+  margin: 0;
+  padding: 0;
+  color: #000000;
+  background-color: #e3ded8;
+}
+
+header {
+  height: 60px;
+  color: #666666;
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+  /*box-shadow:陰影的xy軸,陰影大小,向外延伸擴展(色三碼,透明度%)*/
+}
+nav {
+  /*   撐開高度 */
+  /*   outline: 3px solid tomato; */
+  max-width: 820px; /*最大寬度，讓寬度不要太寬，有個限度*/
+  margin: 0 auto; /*水平置中，auto讓左右平均分配*/
+  height: 100%;
+  padding: 0 20px;
+  /*   使用 flex 系統分配元素排列 */
+  display: flex;
+  align-items: center; /*垂直置中*/
+  justify-content: space-between; /*水平分散對齊*/
+}
+
+.nav-title {
+  font-weight: bold; /*粗體*/
+  letter-spacing: 1px; /*字元間距*/
+}
+
+.nav-link {
+  color: #666666; /*覆蓋超連結的顏*/
+}
+
+/*main*/
+main {
+  /*   outline: 3px solid tomato; */
+  max-width: 780px; /*給最大寬度*/
+  margin: 0 auto; /*框對外的距離*/
+  padding: 20px 40px; /*文字區對外的距離*/
+}
+
+/*設定共用屬性*/
+h2 {
+  font-size: 32px;
+  margin: 24px 0 8px 0; /* 上右下，最後一個值會帶入右的設定 */
+}
+h3 {
+  font-size: 21px;
+  margin: 0 0 8px;
+  font-weight: 500;
+  /*除了寫語意可以直接用權重normal:400; medium:500;bold600*/
+}
+
+section {
+  /*     outline: 3px solid blue; */
+  margin-bottom: 48px; /*讓每一個section與下方有多距離*/
+}
+
+p {
+  font-size: 16px;
+  color: #666666;
+}
+
+/*Section-profile*/
+/*目標要讓容器內的圖片水平置中*/
+.avatar {
+  /*水平致中的對象不是整個容器，而是容器內的圖，所以不能用margin:0 auto*/
+  width: 100%;
+  
+  text-align: center; /*將圖片當作是文字*/
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.avatar-img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  animation: spin 10s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.name {
+  text-align: center; /*水平置中的不是容器本身，而是容器內文字時要用text-align*/
+  font-size: 32px;
+  text-decoration: none;
+  margin: 20px 0;
+}
+/*處理social media*/
+.social-media {
+  text-align: center;
+  margin-bottom: 20px;
+}
+/*處理單個圖片樣式*/
+.social-media-link {
+  color: #999999;
+  text-decoration: none; /*拿掉底線就是「文字修飾」＝none*/
+  margin: 0 5px;
+}
+/*讓滑鼠游標移動到超連結icon有顏色用:hover{}*/
+.social-media-link:hover {
+  color: #ff6600; /*橘色*/
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 2px;
+  color: #ff6600;
+}
+
+/* skill section */
+.skills {
+  /*     outline: 2px solid green; */
+  display: flex; /*縱向排列*/
+  justify-content: space-around;
+  /*space-around是左右也有留空白*/
+}
+.skill {
+/*       outline: 2px solid red; */
+  width: 30%; /*會在右邊多出10%，則回到上skills整區塊用水平分散對齊處理*/
+}
+.skill-name {
+  border-top: 1px solid #999999;
+  padding-top: 16px;
+}
+
+/* experience section */
+.experience-section {
+/*   outline: 5px solid red; */
+}
+
+.company, .duration {
+/*   outline: 5px solid blue; */
+  color: #666666; /* 有質感的淺灰色 */
+  font-size: 12px;
+  margin-right: 20px; /* 兩組資訊之間的間隔 (大) */
+}
+/* 圖示與文字間隔 (小) */
+.fa-building,
+.fa-calendar-days {
+  margin-right: 5px;
+}
+hr {
+  color: #666666;
+  margin-bottom: 20px;
+}
+ .playground {
+  position: relative;
+  width: 100%;               /* same width as the text and <hr> */
+  aspect-ratio: 3 / 2;       /* keeps the 900x600 shape at any width */
+  background-image: url("projects/reel/sbox.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  cursor: url("projects/reel/icons8-shovel-48.png"), auto;
+  /* removed display:flex etc., it isn't needed */
+}
+
+.sandbox {
+  position: absolute;
+  top: 5%;
+  left: 3.33%;
+  width: 93.33%;
+  height: 90%;
+ background-image: url("projects/reel/sbox.jpg");
+  background-size: cover;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: url("projects/reel/icons8-shovel-48.png"), auto;
+}
+
+.reel-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: min(700px, 90vw);   /* never wider than the screen */
+  aspect-ratio: 1;
+  transition: transform 0.5s;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.slides {
+  position: relative;
+  top: -10px;
+  width: 57%;                /* 400 / 700 */
+  aspect-ratio: 8 / 5;       /* 400 x 250 */
+  background-color: white;
+  overflow: hidden;
+}
+        
+        .film-reel {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* background-image: url('/projects/reel/reel1\ copy.png'); */
+
+            object-fit: contain;
+        }
+        
+        .reel-top, .reel-bottom {
+            position: absolute;
+            width: 100%;
+            height: 50px;
+            background-color: #222;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        
+        .reel-top {
+            top: 0;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .reel-bottom {
+            bottom: 0;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .reel-hole {
+            width: 10px;
+            height: 20px;
+            background-color: #111;
+            border-radius: 50%;
+            border: 2px solid #444;
+        }
+        
+        .slides {
+          top: -10px;
+            width: 400px;
+            height: 250px;
+            background-color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background-color: #3f2d2d;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 5;
+        }
+        .hole {
+  position: absolute;
+  width: 4%;
+  aspect-ratio: 1;
+  background-color: #3a1d09;
+  border-radius: 50%;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  display: none;
+}
+
+.box {
+  position: absolute;
+  width: 40%;
+  aspect-ratio: 6 / 5;
+  background-image: url("projects/reel/REELBOXCLOSED copy.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.3));
+  cursor: pointer;
+  display: none;
+}
+
+.slide {
+  object-fit: cover;   /* photos fill the frame without stretching */
+}
+  </style>
+
+  
+</head>
+<body>
+  
+
+<!--網站主要內容-->
+<main>
+  <section class='personal-info'>
+    <div class='avatar'>
+      <img class="avatar-img" src="projects/reel/REEL.png" alt="">
+    </div>
+    <h1 class='name'>
+    
+  
+    </h1>
+    <div class='social-media'>
+      <a class='social-media-link' href='https://www.facebook.com/jeanhao.chen/' target="_blank">
+        <i class="fa-brands fa-facebook fa-lg"></i>
+      </a>
+      <a class='social-media-link' href='https://www.instagram.com/' target='_blank'>
+        <i class="fa-brands fa-instagram fa-lg"></i>
+      </a>
+      <a class='social-media-link' href='https://www.linkedin.com/' target="_blank">
+        <i class="fa-brands fa-linkedin fa-lg"></i>
+      </a>
+      <a class='social-media-link' href='https://line.me/ti/g/' target='_blank'>
+        <i class="fa-brands fa-line fa-lg"></i>
+      </a>
+      <a class='social-media-link' href='Mailto:hsuanliao321@gmail.com' class='Mail'>
+        <i class="fa-solid fa-envelope fa-lg"></i>
+      </a>
+    </div>
+    <div class='title'>
+      Have you ever tried to remember a dream you had?
+    </div>
+    <div class='description'>
+      It slips away the moment you reach for it. A fragment surfaces, then another, and none of them quite connect.
+Dream Land is a 72 View-Master book built from those fragments: 504 of surreal pages, dreamlike memories. Moving forward from one reel to the next is easy. Going back is harder.
+
+   
+
+  <section class='experience-section'>
+    <hr>
+    <div class='experience-item'>
+        <h2 class='job-title'>Click on the sandbox to dig!</h2>
+        <span class='company'><i class="fa-regular fa-building"></i>Try To Remeber</span>
+        <span class='duration'><i class="fa-regular fa-calendar-days"></i></span>
+        
+        <br>
+        <div class="experience">
+         <div class="playground">
+        <div class="sandbox" src="projects/reel/sbox.jpg"id="sandbox">
+    
+        </div>
+    
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <div class="reel-container" id="reel-container">
+        <img class="film-reel" src="projects/reel/reel1 copy.png" alt="Film Reel" id="film-reel-img">
+        <div class="slides">
+            <img class="slide active" style="width: 100%;" src="projects/reel/20220114_234040-2 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/20210830_202230 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l9.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/20220322_150732-2 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l8.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/20230126_144832 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/20230217_175206-2 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l7.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/DSC_4572 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/DSC_4586 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/DSC_4584 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/20230217_175404-2 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l6.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/20230217_175728-2 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/20230217_175753-2 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l5.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/20230217_180341-2 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l4.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/DSC_4587 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/DSC_4589 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/DSC_4682 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l2.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/20230217_182010-2 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/20230228_211725 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l3.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l18.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l17.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l11.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l16.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l15.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l14.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l13.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/l1.png"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/DSC_4708 copy.jpg"></img>
+            <img class="slide" style="width: 100%;" src="projects/reel/DSC_4857 copy.jpg"></img>
+      
+
+            
+        </div>
+        <div class="close-button" id="close-button">X</div>
+        
+    </div>
+     <p> The playground is where a lot of childhood memories are made, and it's also where they get lost. Kids dig, build, and leave things behind without thinking about it. Burying the box in a sandbox turns remembering into something you have to dig for.</p>
+    <br>
+    <hr>
+    <h2 class='job-experience'></h2>
+    <div class='experience'>
+      <div class='experience-item'>
+        <h3 class='job-title'></h3>
+        <span class='company'><i class="fa-regular fa-building"></i></span>
+        <h2 class='job-title'>Why a View-Master?</h2>
+        <span class='duration'><i class="fa-regular fa-calendar-days"></i>Dreams</span>
+        <br>
+        <img style="width:100%; display: center;" src="projects/reel/20230501_172016.jpg">
+        <p>I wanted to see if I could redefine the physical nature of a book and turn it into something familiar. The View-Master comes from my childhood. You hold it up to your eyes, click to the next image, and the world disappears. That felt like the right way to read a dream.
+<br>
+The mechanism is already figured out. What's left is the content: 72 reels of dreamlike fragments.</p>
+      </div>
+      <hr>
+      
+    
+    
+    <section class='skill-section'>
+    <h2>DREAM LAND</h2>
+    <div class='skills'>
+      <div class='skill'>
+        <h3 class='skill-name'></h3>
+        <img style="width:100%; display: center;" src="projects/reel/REELBOXCLOSED copy.png">
+        <p class='skill-description'>LThe box is made of wood, and I laser cut a portal-like image into the lid. The swirl is the first thing you see, so opening the box feels like opening a real portal.</p>
+      </div>
+      <div class='skill'>
+        <h3 class='skill-name'></h3>
+        <img style="width:100%; display: center;" src="projects/reel/20230501_171145 copy.jpg">
+        <p class='skill-description'> Each reel image is printed on clear transparent paper, so light passes through it easily. Held up to the light, the fragments glow the way a real View-Master slide does.</p>
+      </div>
+      <div class='skill'>
+        <h3 class='skill-name'></h3>
+        <img style="width:100%; display: center;" src="projects/reel/reel1.png">
+        <p class='skill-description'>Each reel holds seven pictures, and every picture is shown twice, once for the left eye and once for the right, so each reel carries 14 images in total. They're printed on clear transparent paper so light passes through easily. Held up to the light, the two images combine into one scene with depth.</p>
+      </div>
+    </div>
+  </section>
+     </div>
+     </div>
+      <hr>
+      <div class='experience-item'>
+        <h3 class=''>Projcert description</h3>
+        <span class='company'><i class="fa-regular fa-building"></i>500 page Book</span>
+        <span class='duration'><i class="fa-regular fa-calendar-days"></i>2025</span>
+        
+      </div>
+    </div>
+  </section>
+</main>
+
+    <script>
+       
+document.addEventListener('DOMContentLoaded', function () {
+  const sandbox = document.getElementById('sandbox');
+  const overlay = document.getElementById('overlay');
+  const reelContainer = document.getElementById('reel-container');
+  const closeButton = document.getElementById('close-button');
+  const slides = document.querySelectorAll('.slide');
+  let currentSlide = 0;
+  let slideInterval;
+  let boxFound = false;
+
+  sandbox.addEventListener('click', function (e) {
+    if (boxFound) return;
+
+    const rect = sandbox.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+    const hole = document.createElement('div');
+    hole.className = 'hole';
+    hole.style.left = x + '%';
+    hole.style.top = y + '%';
+    hole.style.display = 'block';
+    sandbox.appendChild(hole);
+
+    // 5th hole reveals the box
+    if (sandbox.querySelectorAll('.hole').length === 5) {
+      boxFound = true;
+      const box = document.createElement('div');
+      box.className = 'box';
+      box.style.left = x + '%';
+      box.style.top = y + '%';
+      box.style.display = 'block';
+      sandbox.appendChild(box);
+      box.addEventListener('click', showReel);
+    }
+  });
+
+  function showReel() {
+    overlay.style.display = 'block';
+    reelContainer.style.transform = 'translate(-50%, -50%) scale(1)';
+    slideInterval = setInterval(nextSlide, 2000);
+  }
+
+  function hideReel() {
+    overlay.style.display = 'none';
+    reelContainer.style.transform = 'translate(-50%, -50%) scale(0)';
+    clearInterval(slideInterval);
+  }
+
+  function nextSlide() {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }
+
+  closeButton.addEventListener('click', hideReel);
+  overlay.addEventListener('click', hideReel);
+});
+</script>
+    </script>
+
+ 
+  <script>
+    
+  </script>
+</body>
+</html>
