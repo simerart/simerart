@@ -392,6 +392,7 @@ p{
       cursor: url(images/cursorhover.png), auto !important;
       
     }
+    
 /* #div2 .x-button {
   display: inline;
 } */
@@ -563,17 +564,14 @@ p{
   box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
   overflow: hidden;
 }
-
-.draggable {
-  cursor: move;
-}
+/*   */
 
 .x-button {
   background-color: transparent;
   border: 1px solid white;
   border-radius: 3px;
   color: white;
-  cursor: pointer;
+ 
   font-size: 14px;
   padding: 2px 8px;
 }
@@ -838,10 +836,14 @@ body {
 }
 
 .explorer-navigator .back-button:hover {
-  cursor: url(images/cursorhover.png), auto !important;
+  cursor: pointer;
 }
 
-
+#div6 .x-button:hover,
+#div5 .x-button:hover,
+#div8 .x-button:hover {
+    cursor: pointer;
+}
 .explorer-navigator .address-text {
   float: left;
   margin-left: 5px;
@@ -898,7 +900,7 @@ body {
   left: calc(80px + 5.5%); /* Account for .icons width plus spacing on desktop */
   top: 0;
   width: calc(100% - 90px - 10%); /* Adjust width to prevent overflow on desktop */
-  height: 98vh;
+  height: 93vh;
 }
 
 /* Full screen on mobile devices */
@@ -907,7 +909,7 @@ body {
     left: 0;
     top: 0;
     width: 100%; /* Take full width on mobile */
-    height: 98vh;
+    height: 95vh;
   }
 }
 @media (max-width: 768px) {
@@ -1667,3 +1669,5 @@ body {
     max-width: 970px;
   }
 }
+
+ 
